@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Semantic tokens (light defaults, overridden in .dark) */
+  --color-app: var(--psj-bg);
+  --color-surface: var(--psj-surface);
+  --color-surface-2: var(--psj-surface-2);
+  --color-edge: var(--psj-border);
+  --color-ink: var(--psj-text);
+  --color-ink-muted: var(--psj-text-muted);
+  --color-accent: var(--psj-accent);
+  --color-accent-2: var(--psj-accent-2);
+
+  --animate-glow-pulse: glow-pulse 2.4s ease-in-out infinite;
+
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(20 184 166 / 0.35); }
+    50% { box-shadow: 0 0 12px 2px rgb(20 184 166 / 0.45); }
+  }
+}
+
+:root {
+  --psj-bg: #f8fafc;
+  --psj-surface: #ffffff;
+  --psj-surface-2: #f1f5f9;
+  --psj-border: #e2e8f0;
+  --psj-text: #0f172a;
+  --psj-text-muted: #64748b;
+  --psj-accent: #0d9488;   /* teal-600 */
+  --psj-accent-2: #2563eb; /* blue-600 */
+}
+
+.dark {
+  --psj-bg: #090d16;
+  --psj-surface: #111827;
+  --psj-surface-2: #0d1320;
+  --psj-border: #1e293b;
+  --psj-text: #f8fafc;
+  --psj-text-muted: #94a3b8;
+  --psj-accent: #14b8a6;   /* teal-500 */
+  --psj-accent-2: #3b82f6; /* blue-500 */
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--psj-bg);
+  color: var(--psj-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Sleek scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--psj-border) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--psj-border); border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Keyboard shortcut badge */
+.kbd {
+  @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-edge bg-surface-2 px-1.5 font-mono text-[10px] font-medium text-ink-muted;
+}
